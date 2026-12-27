@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>دعوة فرح عبد الرحمن ورقية</title>
+<meta name="claude:search" content="دعوة فرح تفاعلية لعبد الرحمن ورقية. الضيف يضغط مطولاً على زر الرفع الوحيد في كف تحكم ونش ليرفع الونش الدعوة، ثم تظهر أزرار الموقع والتقويم.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:#000;font-family:Cairo,Tahoma,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:calc(100vh * .5625)}
+video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cable{position:absolute;right:39px;top:9%;bottom:calc(env(safe-area-inset-bottom,0px) + 250px);width:5px;background:#111;border-radius:3px;box-shadow:-1px 0 2px #0008}
+.pendant{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);width:68px;height:182px;background:linear-gradient(90deg,#b98a00,#ffd01f 25%,#f2b705 70%,#9c7500);border-radius:18px 18px 26px 26px;box-shadow:0 10px 22px #000a;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 6px}
+.pendant:before{content:"";position:absolute;top:-16px;width:26px;height:18px;background:#181818;border-radius:6px 6px 2px 2px}
+.pendant span{height:2px;width:30px;background:#1d1d1d}
+button{width:54px;height:54px;border-radius:50%;border:5px solid #1c1c1c;background:radial-gradient(circle at 35% 30%,#4fd06a,#0f6e2b);color:#fff;font-size:22px;box-shadow:0 6px 0 #000b;touch-action:none;cursor:pointer}
+button.on{transform:translateY(5px);box-shadow:0 1px 0 #000b}
+button:focus-visible{outline:3px solid #fff}
+.pendant p{font:800 13px/1.35 Cairo,Tahoma,sans-serif;color:#1d1d1d;text-align:center}
+.links{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:none;justify-content:center;gap:10px}
+.links.show{display:flex}
+a{background:#f6f1e4;color:#1b2352;border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;text-decoration:none}
+</style></head><body><div class="stage">
+<video id="v" src="invite.mp4" poster="poster.jpg" playsinline preload="auto"></video>
+<div class="cable"></div>
+<div class="pendant"><span></span><button id="up" aria-label="اضغط للرفع">▲</button><p id="m">اضغط للرفع</p></div>
+<div class="links" id="l">
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%81%D9%86%D8%AF%D9%82+%D8%A7%D9%84%D9%86%D8%B5%D8%B1+%D9%84%D9%84%D9%82%D9%88%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9+%D8%B3%D9%85%D9%88%D8%AD%D8%A9+%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9">موقع القاعة</a>
+<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D9%81%D8%B1%D8%AD+%D8%B9%D8%A8%D8%AF+%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86+%D9%88%D8%B1%D9%82%D9%8A%D8%A9&dates=20270122T150000/20270122T190000&ctz=Africa/Cairo">أضف الميعاد للتقويم</a>
+</div>
+</div>
+<script>
+const v=document.getElementById('v'),m=document.getElementById('m'),l=document.getElementById('l'),up=document.getElementById('up');
+let on=false;
+function go(){
+ on=true;up.classList.add('on');navigator.vibrate&&navigator.vibrate(30);
+ if(v.ended){v.currentTime=0;l.classList.remove('show');m.textContent='اضغط للرفع'}
+ v.play().catch(e=>{if(e.name==='NotAllowedError'){v.muted=true;v.play().catch(()=>{})}});
+}
+function release(){if(!on)return;on=false;v.pause();up.classList.remove('on')}
+up.onpointerdown=e=>{up.setPointerCapture(e.pointerId);go()};
+up.onpointerup=up.onpointercancel=up.onlostpointercapture=up.onblur=release;
+up.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();go()}};
+up.onkeyup=release;
+v.onended=()=>{release();m.textContent='نورتونا';l.classList.add('show')};
+v.onerror=()=>m.textContent='أعد فتح الصفحة';
+document.oncontextmenu=e=>e.preventDefault();
+</script></body></html>
